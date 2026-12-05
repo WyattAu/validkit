@@ -54,7 +54,8 @@ impl ObjectKey {
     ///
     /// Returns [`ValidError::InvalidObjectKey`] if validation fails.
     pub fn parse_strict(s: &str) -> Result<Self, ValidError> {
-        validate_object_key_strict(s)
+        validate_object_key_strict(s)?;
+        Ok(ObjectKey(s.to_string()))
     }
 
     /// Create from an owned string under the stricter rules; see
@@ -64,7 +65,8 @@ impl ObjectKey {
     ///
     /// Returns [`ValidError::InvalidObjectKey`] if validation fails.
     pub fn new_strict(s: String) -> Result<Self, ValidError> {
-        validate_object_key_strict(&s)
+        validate_object_key_strict(&s)?;
+        Ok(ObjectKey(s))
     }
 
     /// Return as string slice.
@@ -80,7 +82,7 @@ impl ObjectKey {
     }
 }
 
-fn validate_object_key(input: &str) -> Result<ObjectKey, ValidError> {
+fn check_object_key(input: &str) -> Result<(), ValidError> {
     if input.is_empty() {
         return Err(ValidError::InvalidObjectKey(
             "object key is empty".to_string(),
@@ -122,6 +124,11 @@ fn validate_object_key(input: &str) -> Result<ObjectKey, ValidError> {
             "object key must not contain null byte".to_string(),
         ));
     }
+    Ok(())
+}
+
+fn validate_object_key(input: &str) -> Result<ObjectKey, ValidError> {
+    check_object_key(input)?;
     Ok(ObjectKey(input.to_string()))
 }
 
@@ -132,9 +139,9 @@ pub fn is_valid_object_key(s: &str) -> bool {
 }
 
 /// Validate under the stricter rules: base rules plus no empty path
-/// segments. See [`ObjectKey::parse_strict`].
-fn validate_object_key_strict(input: &str) -> Result<ObjectKey, ValidError> {
-    let key = validate_object_key(input)?;
+/// segments. Allocation-free — construction happens in [`ObjectKey::parse_strict`].
+fn validate_object_key_strict(input: &str) -> Result<(), ValidError> {
+    check_object_key(input)?;
     // The base rules already reject a leading `/`, so any empty segment
     // here is an interior `//` or a trailing `/`.
     if input.split('/').any(|segment| segment.is_empty()) {
@@ -142,7 +149,7 @@ fn validate_object_key_strict(input: &str) -> Result<ObjectKey, ValidError> {
             "object key must not contain empty path segments".to_string(),
         ));
     }
-    Ok(key)
+    Ok(())
 }
 
 /// Returns `true` if `s` is a valid object key under the stricter
