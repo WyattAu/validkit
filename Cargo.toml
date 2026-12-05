@@ -8,7 +8,7 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/WyattAu/validkit"
 keywords = ["validation", "email", "url", "cron", "newtype"]
 categories = ["rust-patterns"]
-exclude = ["/target"]
+exclude = ["/target", "/.cargo"]
 
 [workspace]
 members = ["crates/validkit-derive"]
