@@ -118,6 +118,7 @@ pub use flag_name::FlagName;
 pub use locale::is_valid_locale;
 pub use locale::LocaleTag;
 pub use object_key::is_valid_object_key;
+pub use object_key::is_valid_object_key_strict;
 pub use object_key::ObjectKey;
 pub use phone::PhoneE164;
 pub use tenant::is_valid_tenant_id;

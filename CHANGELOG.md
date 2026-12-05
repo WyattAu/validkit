@@ -5,6 +5,18 @@ Changelog](https://keepachangelog.com/): versions follow [semver](https://semver
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-05
+
+### Added
+
+- `ObjectKey::parse_strict` / `ObjectKey::new_strict` / `is_valid_object_key_strict`:
+  the base rules (max 1024 bytes, no leading `/`, no `..` traversal, no
+  CR/LF, no null byte) plus a ban on empty path segments (`//`, trailing
+  `/`). The base `ObjectKey::parse` intentionally stays AWS-lenient and
+  still accepts interior empty segments; callers that generate keys
+  themselves (e.g. blob storage layers) can now opt into the stricter
+  shape without forking the validator. Semver-additive.
+
 ## [1.3.1] - 2026-09-13
 
 ### Added

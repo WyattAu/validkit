@@ -48,6 +48,11 @@ fn arb_object_key() -> impl Strategy<Value = String> {
     })
 }
 
+fn arb_key_segment() -> impl Strategy<Value = String> {
+    // A single non-empty key segment; `..` excluded by callers that need it.
+    "[a-zA-Z0-9_\\-\\.]{1,16}".prop_filter("no .. segment", |s: &String| s != "..")
+}
+
 fn arb_email() -> impl Strategy<Value = String> {
     // Simple: local + @ + domain
     ("[a-z]{1,8}", "[a-z]{1,8}\\.[a-z]{2,3}")
@@ -121,6 +126,42 @@ proptest! {
         let displayed = parsed.to_string();
         let reparsed = ObjectKey::from_str(&displayed).unwrap();
         prop_assert_eq!(parsed.as_str(), reparsed.as_str());
+    }
+
+    #[test]
+    fn object_key_strict_roundtrip(s in arb_object_key()) {
+        // Every base-valid key built from non-empty segments is strict-valid
+        // too: the strict rule set only adds the empty-segment ban.
+        let parsed = ObjectKey::parse_strict(&s).unwrap();
+        prop_assert_eq!(parsed.as_str(), s.as_str());
+    }
+
+    #[test]
+    fn object_key_strict_rejects_empty_segments(
+        segs in prop::collection::vec(arb_key_segment(), 1..4),
+        hole in 0usize..8,
+    ) {
+        // Inserting one empty segment anywhere must make strict parsing
+        // reject; the base parser may still accept (AWS allows `//`).
+        let mut with_hole = segs;
+        let idx = hole.min(with_hole.len());
+        with_hole.insert(idx, String::new());
+        let key = with_hole.join("/");
+        prop_assert!(ObjectKey::parse_strict(&key).is_err());
+    }
+
+    #[test]
+    fn object_key_null_byte_rejected(prefix in "[a-z]{1,8}", suffix in "[a-z]{0,8}") {
+        let key = format!("{prefix}\0{suffix}");
+        prop_assert!(ObjectKey::parse(&key).is_err());
+        prop_assert!(ObjectKey::parse_strict(&key).is_err());
+    }
+
+    #[test]
+    fn object_key_strict_is_subset_of_base(s in ".*") {
+        if ObjectKey::parse_strict(&s).is_ok() {
+            prop_assert!(ObjectKey::parse(&s).is_ok());
+        }
     }
 
     #[test]
