@@ -1,11 +1,11 @@
 # validkit
 
-> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+> Unified input validation: typed newtypes for email, URL, phone, cron, tenant, locale with proptest. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
 
 ## Crates
 
-- [validkit](https://docs.rs/validkit): v?, 
-- [validkit-derive](https://docs.rs/validkit-derive): v?, 
+- [validkit](https://docs.rs/validkit): v1.4.0, Unified input validation: typed newtypes for email, URL, phone, cron, tenant, locale with proptest
+- [validkit-derive](https://docs.rs/validkit-derive): v0.1.1, Unified input validation: typed newtypes for email, URL, phone, cron, tenant, locale with proptest
 
 ## Docs
 
