@@ -1,5 +1,9 @@
 // Tests exercise hostile inputs directly; unwrap/expect, slicing, and
 // panicking asserts are the test signal here.
+//
+// Native-only: proptest is a native dev-dependency (see Cargo.toml).
+
+#![cfg(not(target_family = "wasm"))]
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,

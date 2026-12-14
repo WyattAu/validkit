@@ -8,6 +8,10 @@
 // - bucket.rs `is_ip_like` short-part arm (`is_empty() || len() > 3`) —
 //   needs a 4-digit zero-prefixed part (length > 3, value ≤ 255).
 // - cron.rs leading-punctuation guard — needs a field starting with ','.
+//
+// Native-only: proptest is a native dev-dependency (see Cargo.toml).
+
+#![cfg(not(target_family = "wasm"))]
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
