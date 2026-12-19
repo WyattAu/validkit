@@ -2,7 +2,7 @@
 
 ## Measurement methodology: feature-cfg'd fallback validators
 
-```
+```sh
 cargo llvm-cov --summary-only --all-features   # primary gate measurement
 cargo test --locked --no-default-features --features serde,std   # fallback-validators suite (CI job)
 ```

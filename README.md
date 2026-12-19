@@ -1,4 +1,5 @@
 # validkit
+
 [![Estate integration](https://github.com/WyattAu/estate-integration/actions/workflows/ci.yml/badge.svg)](https://github.com/WyattAu/estate-integration/actions/workflows/ci.yml)
 
 Typed newtypes for validated domain primitives: replaces hand-rolled `is_valid_*` checks with parse-once, use-everywhere strong types.
@@ -94,6 +95,24 @@ assert!(contact.validate().is_ok());
 
 Checks run in field declaration order and stop at the first failure.
 See the `validkit-derive` crate docs for the full attribute grammar.
+
+## Installation
+
+```bash
+cargo add validkit
+```
+
+Optional features:
+
+```bash
+# serde support (Serialize/Deserialize on the newtypes)
+cargo add validkit --features serde
+
+# URL and regex-backed newtypes
+cargo add validkit --features url,regex
+```
+
+For `no_std` builds, use `--no-default-features` (see [No_Std](#no_std)).
 
 ## Usage
 

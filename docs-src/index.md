@@ -1,6 +1,6 @@
 # validkit documentation
 
- validkit is a validation kit for Rust services: typed newtypes that replace hand-rolled `is_valid_*` checks with parse-once, use-everywhere domain primitives — emails, URLs, E.164 phones, cron expressions, tenant slugs, locale tags, feature-flag names, and S3 names.
+ validkit is a validation kit for Rust services: typed newtypes that replace hand-rolled `is_valid_*` checks with parse-once, use-everywhere domain primitives (emails, URLs, E.164 phones, cron expressions, tenant slugs, locale tags, feature-flag names, and S3 names).
 
 ## What it guarantees
 

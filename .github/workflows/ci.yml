@@ -21,8 +21,42 @@ jobs:
       all-features: true
       loom: false
       wasm: false
-      miri: true
-      embedded: true
+      # miri/embedded run as repo-local jobs below: rust-kit@kit-v1 hands
+      # their toolchain components/targets to rust-cache, not rustup, so
+      # miri and thumbv7em-none-eabihf never get installed in those jobs.
+      miri: false
+      embedded: false
+
+  miri:
+    name: quality / miri
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable 2026-12-15
+        with:
+          toolchain: nightly
+          components: miri
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: miri
+      - name: miri (lib tests)
+        run: cargo +nightly miri test --lib
+
+  embedded:
+    name: quality / embedded
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable 2026-12-15
+        with:
+          targets: thumbv7em-none-eabihf
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: embedded
+      - name: embedded check (thumbv7em-none-eabihf, no-default-features)
+        run: cargo check --locked --target thumbv7em-none-eabihf --no-default-features
 
   # Repo-specific: no_std/wasm32 target gate (web validation types must
   # compile for browser/edge deployments).
