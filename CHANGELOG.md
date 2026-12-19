@@ -76,7 +76,7 @@ Changelog](https://keepachangelog.com/): versions follow [semver](https://semver
   re-exports the macro; the `no_std` core and default build are untouched.
 - `Validate` impl for `HttpsUrl` (parity with `EmailAddr`).
 - `validkit::invalid_field(field, reason)` helper producing a
-  `ValidError::InvalidValue` with uniform `field `x`: reason` formatting;
+  `ValidError::InvalidValue` with uniform `field <name>: reason` formatting;
   used by generated code.
 - `tests/derive.rs` covering all five rules, `Option` handling, newtype
   leaves, field-order reporting, `Validate`-trait interop, and generics.

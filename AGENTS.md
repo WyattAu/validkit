@@ -1,4 +1,4 @@
-# AGENTS.md — validkit
+# AGENTS.md: validkit
 
 <!-- gen-agents-md v1 managed: begin (regenerate with scripts/gen-agents-md.py) -->
 Generated 2026-12-09 from engineering-standards/estate.yml.
@@ -10,7 +10,7 @@ Generated 2026-12-09 from engineering-standards/estate.yml.
 | area | data |
 | status | support |
 | crates.io | `validkit`, `validkit-derive` |
-| site | https://validkit.wyattau.com/ |
+| site | <https://validkit.wyattau.com/> |
 | docs tier | k |
 
 **Canon**: validation ladder and invariants live in engineering-standards/

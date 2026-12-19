@@ -2,11 +2,11 @@
 
 ## Is validkit usable from no_std?
 
-Yes — the core types are `no_std` compatible (`extern crate alloc`). The optional integration features (`url`, `chrono`, `openapi`) pull in std; the leaf validators never do.
+Yes: the core types are `no_std` compatible (`extern crate alloc`). The optional integration features (`url`, `chrono`, `openapi`) pull in std; the leaf validators never do.
 
 ## Is there unsafe code?
 
-No — `#![forbid(unsafe_code)]` at the crate root.
+No: `#![forbid(unsafe_code)]` at the crate root.
 
 ## What happens on invalid input?
 

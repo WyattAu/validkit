@@ -34,4 +34,4 @@ The core is `no_std` compatible (`extern crate alloc`); enabling integrations do
 
 ## What does invalid input produce?
 
-A typed parse error from the owning module (`validkit::error::ValidError`) — never a panic, never a silently-passing check.
+A typed parse error from the owning module (`validkit::error::ValidError`), never a panic, never a silently-passing check.
