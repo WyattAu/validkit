@@ -5,7 +5,6 @@
 - [CHANGELOG.md](CHANGELOG.md)
 - [Cargo.toml](Cargo.toml)
 - [REQUIREMENTS.md](REQUIREMENTS.md)
-- [SPEC.md](SPEC.md)
 - [THREAT-MODEL.md](THREAT-MODEL.md)
 - [validkit-derive](crates/validkit-derive/)
 - [docs-src](docs-src/)
