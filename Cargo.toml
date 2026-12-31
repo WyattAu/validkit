@@ -64,3 +64,9 @@ rustdoc-args = ["--cfg", "docsrs"]
 
 [package.metadata.layers]
 tier = "L0"
+
+# Estate release profile canon (OMNI-CORE "Release profile canon").
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
